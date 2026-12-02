@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ひま</title>
+<style>
+  :root {
+    --bg: #000000;
+    --fg: #fff44f;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #000000; --fg: #fff44f; }
+  }
+  :root[data-theme="dark"] { --bg: #000000; --fg: #fff44f; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+  h1 {
+    margin: 0;
+    font-weight: 900;
+    font-size: min(46vw, 34vh);
+    line-height: 1.05;
+    text-align: center;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    animation: pop 0.6s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  @keyframes pop { from { transform: scale(0.3) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  h1 span { display: block; }
+  @media (min-width: 700px) {
+    h1 { font-size: min(22vw, 60vh); }
+    h1 span { display: inline; }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+</style>
+</head>
+<body>
+  <h1><span>ひま</span><span>なう</span></h1>
+</body>
+</html>
